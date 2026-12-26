@@ -525,4 +525,5 @@
         });
     </script>
 </body>
+<script src="assets/js/enhance.js"></script>
 </html>
