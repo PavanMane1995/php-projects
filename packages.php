@@ -59,6 +59,12 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('packageApp', () => ({
                 search: '',
+                saved: [],
+                savedOnly: false,
+                toggleSave(id) {
+                    this.saved = this.saved.includes(id) ? this.saved.filter(x => x !== id) : [...this.saved, id];
+                    try { localStorage.setItem('savedTrips', JSON.stringify(this.saved)); } catch (e) {}
+                },
                 filterCategory: 'All',
                 filterTag: 'All',
                 sortBy: 'default',
@@ -79,13 +85,21 @@
                     { id: 11, title: 'Phuket Fun Trails - Adventure & Waterpark',      price: 28331,  duration: 5,  location: 'Phuket, Thailand',           category: 'Asia',    tag: 'Adventure',       link: 'PhuketFunTrails.php',   image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&q=80&w=2070' },
                     { id: 12, title: 'Timeless Italy Journey - Art & Heritage',        price: 119340, duration: 9,  location: 'Rome, Florence & Milan',     category: 'Europe',  tag: 'Historic',        link: 'TimelessItaly.php',     image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80&w=2070' }
                 ],
+                init() {
+                    try { this.saved = JSON.parse(localStorage.getItem('savedTrips')) || []; } catch (e) {}
+                    // Apply the choices sent from the homepage search
+                    const params = new URLSearchParams(window.location.search);
+                    this.search = params.get('search') || '';
+                    const tag = params.get('tag');
+                    if (this.tags.includes(tag)) this.$nextTick(() => this.filterTag = tag);
+                },
                 get filteredPackages() {
                     let filtered = this.packages.filter(p => {
                         const matchesSearch = p.title.toLowerCase().includes(this.search.toLowerCase()) ||
                                               p.location.toLowerCase().includes(this.search.toLowerCase());
                         const matchesCategory = this.filterCategory === 'All' || p.category === this.filterCategory;
                         const matchesTag      = this.filterTag === 'All'      || p.tag === this.filterTag;
-                        return matchesSearch && matchesCategory && matchesTag;
+                        return (!this.savedOnly || this.saved.includes(p.id)) && matchesSearch && matchesCategory && matchesTag;
                     });
                     if (this.sortBy === 'price-low')  filtered.sort((a, b) => a.price - b.price);
                     if (this.sortBy === 'price-high') filtered.sort((a, b) => b.price - a.price);
@@ -93,6 +107,7 @@
                     return filtered;
                 },
                 resetFilters() {
+                    this.savedOnly = false;
                     this.search = '';
                     this.filterCategory = 'All';
                     this.filterTag = 'All';
@@ -102,6 +117,8 @@
         });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="assets/css/logo.css">
+    <link rel="stylesheet" href="assets/css/packages.css">
 </head>
 <body class="bg-white text-gray-800" x-data="packageApp">
 
@@ -111,9 +128,7 @@
 
             <!-- Logo → clickable to homepage -->
             <a href="index.php" class="flex items-center space-x-2 group" aria-label="Time2Teleport Home">
-                <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition-transform">
-                    <i class="fas fa-location-dot fa-lg"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div>
                     <span class="text-xl font-bold tracking-tight leading-tight block">Time2Teleport</span>
                     <span class="text-xs text-gray-500 font-normal">A Travel Agency</span>
@@ -184,7 +199,7 @@
             <!-- Filters -->
             <div class="mb-12">
                 <div class="flex flex-col md:flex-row gap-4 mb-6">
-                    <input type="text" x-model="search" placeholder="Search by destination or package name..." 
+                    <input type="text" x-model="search" placeholder="Search by destination or package name..."
                            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-main bg-white text-gray-800">
                     <button @click="showFilters = !showFilters" class="md:hidden flex items-center justify-center gap-2 bg-purple-main text-white px-4 py-3 rounded-lg font-medium">
                         <i class="fas fa-filter"></i> Filters
@@ -258,6 +273,15 @@
                 </div>
             </div>
 
+            <!-- Quick picks -->
+            <div class="chips">
+                <template x-for="tag in tags" :key="tag">
+                    <button type="button" class="chip" :class="{ on: filterTag === tag }" :aria-pressed="filterTag === tag" @click="filterTag = tag"
+                        x-text="({All:'🌍', Romantic:'🌹', Honeymoon:'💍', Family:'👨‍👩‍👧', Adventure:'🧗'}[tag] || '') + ' ' + tag"></button>
+                </template>
+            </div>
+            <p class="text-center text-gray-500 mb-6" aria-live="polite" x-text="`${filteredPackages.length} trips waiting for you`"></p>
+
             <!-- Packages Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 <template x-for="pkg in filteredPackages" :key="pkg.id">
@@ -270,7 +294,7 @@
                             <h3 class="text-base md:text-lg font-bold mb-2 group-hover:text-purple-main transition line-clamp-2" x-text="pkg.title"></h3>
                             <p class="text-gray-600 text-xs md:text-sm mb-3" x-text="`${pkg.duration} days • ${pkg.location}`"></p>
                             <div class="flex justify-between items-center">
-                                <span class="text-xl md:text-2xl font-bold text-purple-main" x-text="`₹${pkg.price.toLocaleString()}`"></span>
+                                <span class="text-xl md:text-2xl font-bold text-purple-main" x-text="`₹${pkg.price.toLocaleString('en-IN')}`"></span>
                                 <i class="fas fa-arrow-right text-purple-main group-hover:translate-x-2 transition"></i>
                             </div>
                         </div>
@@ -293,9 +317,7 @@
             <!-- Col 1: Brand + social -->
             <div>
                 <a href="index.php" class="flex items-center space-x-2 mb-5 group w-fit" aria-label="Home">
-                    <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition">
-                        <i class="fas fa-location-dot fa-lg"></i>
-                    </div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-bold tracking-tight">Time2Teleport</span>
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed mb-6">
@@ -331,7 +353,7 @@
                 <ul class="space-y-4 md:space-y-6 text-gray-400 text-sm">
                     <li class="flex items-start">
                         <i class="fas fa-location-dot text-purple-main mt-1 mr-4 flex-shrink-0"></i>
-                        <span>B 6 C 401 Godrej Greens, Undri, Pune 411060</span>
+                        <span>Godrej Greens, Undri, Pune 411060</span>
                     </li>
                     <li class="flex items-center">
                         <i class="fas fa-phone text-purple-main mr-4 flex-shrink-0"></i>
@@ -392,5 +414,6 @@
             link.addEventListener('click', closeMenu);
         });
     </script>
+    <script src="assets/js/packages.js"></script>
 </body>
 </html>

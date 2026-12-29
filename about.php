@@ -46,6 +46,7 @@
             opacity: 1;
         }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
 <body class="bg-white text-gray-800">
 
@@ -55,9 +56,7 @@
 
             <!-- Logo → clickable to homepage -->
             <a href="index.php" class="flex items-center space-x-2 group" aria-label="Time2Teleport Home">
-                <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition-transform">
-                    <i class="fas fa-location-dot fa-lg"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div>
                     <span class="text-xl font-bold tracking-tight leading-tight block">Time2Teleport</span>
                     <span class="text-xs text-gray-500 font-normal">A Travel Agency</span>
@@ -205,9 +204,7 @@
             <!-- Col 1: Brand + social -->
             <div>
                 <a href="index.php" class="flex items-center space-x-2 mb-5 group w-fit" aria-label="Home">
-                    <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition">
-                        <i class="fas fa-location-dot fa-lg"></i>
-                    </div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-bold tracking-tight">Time2Teleport</span>
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed mb-6">
@@ -243,7 +240,7 @@
                 <ul class="space-y-4 md:space-y-6 text-gray-400 text-sm">
                     <li class="flex items-start">
                         <i class="fas fa-location-dot text-purple-main mt-1 mr-4 flex-shrink-0"></i>
-                        <span>B 6 C 401 Godrej Greens, Undri, Pune 411060</span>
+                        <span> Godrej Greens, Undri, Pune 411060</span>
                     </li>
                     <li class="flex items-center">
                         <i class="fas fa-phone text-purple-main mr-4 flex-shrink-0"></i>

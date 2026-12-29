@@ -1,0 +1,26 @@
+.site-logo {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-right: .25rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    padding: .25rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #555, #111 55%, #000);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,.35),
+                inset 0 -5px 8px rgba(0,0,0,.8),
+                0 3px 0 #333,
+                0 10px 16px rgba(0,0,0,.4);
+    transition: transform .3s;
+}
+.site-logo:hover { transform: translateY(-4px) scale(1.1); }
+
+/* Company name beside the logo: stacked and centred against it */
+.site-logo + * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .2rem;
+    line-height: 1.15;
+}
+.site-logo + * span { line-height: 1.2; }
