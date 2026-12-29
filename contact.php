@@ -59,6 +59,7 @@
             opacity: 1;
         }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
 <body class="bg-white text-gray-800">
 
@@ -66,9 +67,7 @@
     <nav class="bg-white sticky top-0 z-50 py-3 px-4 md:px-12 shadow-sm" id="main-nav">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <a href="index.php" class="flex items-center space-x-2 group" aria-label="Time2Teleport Home">
-                <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition-transform">
-                    <i class="fas fa-location-dot fa-lg"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div>
                     <span class="text-xl font-bold tracking-tight leading-tight block">Time2Teleport</span>
                     <span class="text-xs text-gray-500 font-normal">A Travel Agency</span>
@@ -139,7 +138,7 @@
                     <i class="fas fa-location-dot"></i>
                 </div>
                 <h3 class="text-lg md:text-xl font-bold mb-3">Our Office</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">B 6 C 401 Godrej Greens<br>Undri, Pune 411060</p>
+                <p class="text-gray-500 text-sm leading-relaxed"> Godrej Greens<br>Undri, Pune 411060</p>
             </div>
             <div class="bg-white p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] card-shadow card-lift text-center">
                 <div class="bg-purple-50 w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center text-purple-main text-xl md:text-2xl mx-auto mb-4 md:mb-6">
@@ -264,9 +263,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 mb-12">
             <div>
                 <a href="index.php" class="flex items-center space-x-2 mb-5 group w-fit">
-                    <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition">
-                        <i class="fas fa-location-dot fa-lg"></i>
-                    </div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-bold tracking-tight">Time2Teleport</span>
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed mb-6">
@@ -291,7 +288,7 @@
                 <ul class="space-y-4 text-gray-400 text-sm">
                     <li class="flex items-start">
                         <i class="fas fa-location-dot text-purple-main mt-1 mr-4"></i>
-                        <span>B 6 C 401 Godrej Greens, Undri, Pune 411060</span>
+                        <span> Godrej Greens, Undri, Pune 411060</span>
                     </li>
                 </ul>
             </div>

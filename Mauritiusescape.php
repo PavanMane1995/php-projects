@@ -55,6 +55,7 @@
 
         .mobile-drawer { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
 <body class="bg-gray-50 text-gray-900" x-data="{ openDay: 1, mobileMenu: false }">
 
@@ -63,9 +64,7 @@
         <div class="max-w-7xl mx-auto px-4 lg:px-12 py-3 flex justify-between items-center">
             
             <a href="index.php" class="flex items-center space-x-2 shrink-0">
-                <div class="bg-purple-main p-2 rounded-lg text-white">
-                    <i class="fas fa-location-dot"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div class="leading-none">
                     <span class="text-xl font-extrabold block text-gray-900">Time2Teleport</span>
                     <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-widest">A Travel Agency</span>
@@ -300,7 +299,7 @@
                     </button>
                 </form>
 
-                <div class="mt-10 pt-8 border-t border-gray-50 flex justify-between items-center px-2">
+                <div class="mt-4 pt-4 border-t border-gray-50 flex justify-between items-center px-2">
                     <div class="text-center">
                         <i class="fas fa-shield-halved text-purple-200 text-xl mb-1"></i>
                         <p class="text-[9px] font-bold text-gray-400 uppercase">Secure</p>
@@ -323,7 +322,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
             <div>
                 <div class="flex items-center space-x-3 mb-8">
-                    <div class="bg-purple-main p-2.5 rounded-xl"><i class="fas fa-location-dot"></i></div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-black tracking-tight">Time2Teleport</span>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-8 max-w-sm">Expertly crafting unforgettable island journeys. Your dream Mauritius vacation starts with Time2Teleport.</p>
@@ -415,5 +414,6 @@
             });
         });
     </script>
+    <script src="assets/js/enquiry.js"></script>
 </body>
 </html>

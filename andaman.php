@@ -6,17 +6,17 @@
     <title>Blue Waters of Andaman - Time2Teleport</title>
     <!-- Favicon: location pin -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237000FF' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
         .bg-purple-main { background-color: #7000FF; }
         .text-purple-main { color: #7000FF; }
-        
+
         .hero-gradient {
             background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.35)), url('https://deih43ym53wif.cloudfront.net/large_elephant-walking-on-beach-andaman-islands-india-shutterstock_774152350.jpg_ebe87e3377.jpg');
             background-size: cover;
@@ -41,7 +41,7 @@
 
         .card-shadow { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); }
         [x-cloak] { display: none !important; }
-        
+
         .itinerary-line::before {
             content: '';
             position: absolute;
@@ -55,17 +55,16 @@
 
         .mobile-drawer { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
 <body class="bg-gray-50 text-gray-900" x-data="{ openDay: 1, mobileMenu: false }">
 
     <!-- ░░ NAVIGATION ░░ -->
     <nav class="bg-white sticky top-0 z-[100] shadow-md border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 lg:px-12 py-3 flex justify-between items-center text-gray-900">
-            
+
             <a href="index.php" class="flex items-center space-x-2 shrink-0">
-                <div class="bg-purple-main p-2 rounded-lg text-white">
-                    <i class="fas fa-location-dot"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div class="leading-none">
                     <span class="text-xl font-extrabold block">Time2Teleport</span>
                     <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-widest">A Travel Agency</span>
@@ -83,11 +82,11 @@
                 <a href="tel:+919685930098" class="lg:hidden text-purple-main w-10 h-10 flex items-center justify-center bg-purple-50 rounded-full" aria-label="Call">
                     <i class="fas fa-phone-alt text-sm"></i>
                 </a>
-                
+
                 <button @click="mobileMenu = true" class="mobile-nav-toggle text-2xl p-2 text-gray-700 hover:text-purple-main transition" aria-label="Open Menu">
                     <i class="fas fa-bars"></i>
                 </button>
-                
+
                 <div class="desktop-contact-info items-center text-right">
                     <div class="mr-3">
                         <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Talk to Expert</p>
@@ -104,12 +103,12 @@
     <!-- ░░ MOBILE MENU DRAWER ░░ -->
     <div x-cloak x-show="mobileMenu" class="fixed inset-0 z-[200] lg:hidden">
         <div @click="mobileMenu = false" class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"></div>
-        <div x-show="mobileMenu" 
-             x-transition:enter="transform transition ease-out duration-300" 
-             x-transition:enter-start="translate-x-full" 
+        <div x-show="mobileMenu"
+             x-transition:enter="transform transition ease-out duration-300"
+             x-transition:enter-start="translate-x-full"
              x-transition:enter-end="translate-x-0"
              class="mobile-drawer absolute right-0 top-0 h-full w-[80%] max-w-sm bg-white shadow-2xl p-8 flex flex-col text-gray-900">
-            
+
             <div class="flex justify-between items-center mb-10">
                 <span class="font-black text-purple-main tracking-tight text-xl">NAVIGATION</span>
                 <button @click="mobileMenu = false" class="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-gray-500 hover:text-purple-main">
@@ -177,7 +176,7 @@
 
     <!-- ░░ MAIN CONTENT ░░ -->
     <main class="max-w-7xl mx-auto px-4 lg:px-12 py-12 flex flex-col lg:flex-row gap-10">
-        
+
         <div class="lg:w-2/3 space-y-10">
             <!-- Overview -->
             <div class="bg-white p-6 md:p-10 rounded-[2.5rem] card-shadow border border-gray-50 text-gray-900">
@@ -268,7 +267,7 @@
             <div id="enquire" class="bg-white p-8 md:p-10 rounded-[2.5rem] card-shadow border-2 border-purple-50 sticky top-28">
                 <h3 class="text-2xl font-black mb-2 text-gray-900">Book Callback</h3>
                 <p class="text-gray-400 text-sm mb-8 leading-relaxed">Request your customized Andaman quote today.</p>
-                
+
                 <form id="enquiry-form" action="https://formspree.io/f/xdabwbkr" method="POST" class="space-y-5">
                     <!-- Sequential Backend Fields -->
                     <input type="hidden" name="Package Name" id="hidden_package_name">
@@ -300,7 +299,7 @@
                     </button>
                 </form>
 
-                <div class="mt-10 pt-8 border-t border-gray-50 flex justify-between items-center px-2">
+                <div class="mt-4 pt-4 border-t border-gray-50 flex justify-between items-center px-2">
                     <div class="text-center">
                         <i class="fas fa-shield-halved text-purple-200 text-xl mb-1"></i>
                         <p class="text-[9px] font-bold text-gray-400 uppercase">Secure</p>
@@ -323,7 +322,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
             <div>
                 <div class="flex items-center space-x-3 mb-8">
-                    <div class="bg-purple-main p-2.5 rounded-xl text-white"><i class="fas fa-location-dot"></i></div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-black tracking-tight">Time2Teleport</span>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-8 max-w-sm">Time2Teleport makes exploring the world effortless, exciting, and tailored to your unique preferences. Your island adventure starts here.</p>
@@ -415,5 +414,6 @@
             });
         });
     </script>
+    <script src="assets/js/enquiry.js"></script>
 </body>
 </html>

@@ -63,7 +63,9 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #7000FF; border-radius: 10px; }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
+<?php include __DIR__ . '/banners/banner.php'; ?>
 <body class="bg-white text-gray-800">
 
     <!-- NAVIGATION -->
@@ -72,9 +74,7 @@
 
             <!-- Logo -->
             <a href="index.php" class="flex items-center space-x-2 group" aria-label="Time2Teleport Home">
-                <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition-transform">
-                    <i class="fas fa-location-dot fa-lg"></i>
-                </div>
+                <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                 <div>
                     <span class="text-xl font-bold tracking-tight leading-tight block">Time2Teleport</span>
                     <span class="text-xs text-gray-500 font-normal">A Travel Agency</span>
@@ -134,31 +134,19 @@
         <div class="max-w-4xl mx-auto py-12 w-full">
             <h1 class="text-white text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">Explore the World with Time2Teleport</h1>
             <p class="text-white/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto drop-shadow-md">Discover amazing destinations tailored just for you. From tropical beaches to historic landmarks.</p>
-            
+
             <!-- Updated Search Bar Container -->
-            <div class="bg-white rounded-2xl md:rounded-full p-2 md:p-3 flex flex-col md:flex-row gap-2 md:gap-0 shadow-2xl max-w-3xl mx-auto border border-gray-100 relative">
-                
+            <div class="bg-white rounded-2xl md:rounded-full p-2 md:p-3 flex flex-col md:flex-row gap-2 md:gap-0 shadow-2xl max-w-2xl mx-auto border border-gray-100 relative">
+
                 <!-- Search Input with relative wrapper for dropdown -->
-                <div class="flex-[2] flex items-center px-4 py-2 md:py-0 border-b md:border-b-0 md:border-r border-gray-100 relative">
+                <div class="flex-[2] flex items-center px-4 py-2 md:py-0 border-b md:border-b-0 border-gray-100 relative">
                     <i class="fas fa-search text-gray-400 mr-3"></i>
-                    <input type="text" id="hero-search" autocomplete="off" placeholder="Search by destination and package name..." class="w-full outline-none text-gray-700 bg-transparent text-sm md:text-base">
-                    
+                    <input type="text" id="hero-search" autocomplete="off" placeholder="Search by destination or package" class="w-full outline-none text-gray-700 bg-transparent text-sm md:text-base">
+
                     <!-- Search Dropdown Suggestions -->
                     <div id="search-dropdown" class="hidden absolute top-full left-0 md:left-4 right-0 md:right-4 bg-white mt-3 rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50 max-h-60 overflow-y-auto">
                         <!-- Suggestions injected via JS -->
                     </div>
-                </div>
-                
-                <!-- Experience Select -->
-                <div class="flex-1 flex items-center px-4 py-2 md:py-0">
-                    <i class="fas fa-mountain text-gray-400 mr-3"></i>
-                    <select id="hero-experience" class="w-full bg-transparent text-gray-700 outline-none cursor-pointer text-sm md:text-base">
-                        <option value="All">Select Experience</option>
-                        <option value="Adventure">Adventure</option>
-                        <option value="Tracking">Tracking</option>
-                        <option value="Holliday packages">Holliday packages</option>
-                        <option value="Honeymoon">Honeymoon</option>
-                    </select>
                 </div>
 
                 <!-- Search Button -->
@@ -211,7 +199,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Package 1 -->
-                <a href="packages.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
+                <a href="bali-honeymoon.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
                     <div class="relative overflow-hidden h-64">
                         <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/11/fa/73/79.jpg" alt="Bali" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <span class="absolute top-4 right-4 bg-purple-main text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Featured</span>
@@ -232,7 +220,7 @@
                 </a>
 
                 <!-- Package 2 -->
-                <a href="packages.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
+                <a href="andaman.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
                     <div class="relative overflow-hidden h-64">
                         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=500" alt="Andaman" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <span class="absolute top-4 right-4 bg-purple-main text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Best Seller</span>
@@ -253,7 +241,7 @@
                 </a>
 
                 <!-- Package 3 -->
-                <a href="packages.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
+                <a href="TimelessItaly.php" class="group bg-white rounded-3xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
                     <div class="relative overflow-hidden h-64">
                         <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80&w=500" alt="Italy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <span class="absolute top-4 right-4 bg-purple-main text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Historic</span>
@@ -264,7 +252,7 @@
                         <div class="flex justify-between items-center border-t pt-6">
                             <div>
                                 <p class="text-xs text-gray-400 uppercase font-bold">Starts From</p>
-                                <span class="text-2xl font-black text-purple-main">₹119,340</span>
+                                <span class="text-2xl font-black text-purple-main">₹1,19,340</span>
                             </div>
                             <div class="bg-purple-50 p-3 rounded-full group-hover:bg-purple-main group-hover:text-white transition-all">
                                 <i class="fas fa-arrow-right"></i>
@@ -335,9 +323,7 @@
             <!-- Col 1: Brand + social -->
             <div>
                 <a href="index.php" class="flex items-center space-x-3 mb-8 group w-fit" aria-label="Home">
-                    <div class="bg-purple-main p-3 rounded-xl text-white group-hover:rotate-12 transition">
-                        <i class="fas fa-location-dot fa-xl"></i>
-                    </div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-black tracking-tight">Time2Teleport</span>
                 </a>
                 <p class="text-gray-400 text-sm leading-relaxed mb-8 max-w-xs">
@@ -372,7 +358,7 @@
                 <ul class="space-y-6 text-gray-400">
                     <li class="flex items-start">
                         <div class="bg-purple-main/20 p-3 rounded-lg mr-4 text-purple-main"><i class="fas fa-location-dot"></i></div>
-                        <span class="text-sm">B 6 C 401 Godrej Greens, Undri, Pune 411060</span>
+                        <span class="text-sm">Godrej Greens, Undri, Pune 411060</span>
                     </li>
                     <li class="flex items-center">
                         <div class="bg-purple-main/20 p-3 rounded-lg mr-4 text-purple-main"><i class="fas fa-phone"></i></div>
@@ -440,8 +426,8 @@
                 return;
             }
 
-            const filtered = packagesData.filter(p => 
-                p.title.toLowerCase().includes(val) || 
+            const filtered = packagesData.filter(p =>
+                p.title.toLowerCase().includes(val) ||
                 p.location.toLowerCase().includes(val)
             );
 
@@ -503,12 +489,10 @@
         // Hero search
         function handleHeroSearch() {
             const search     = document.getElementById('hero-search').value;
-            const experience = document.getElementById('hero-experience').value;
-            
+
             let targetUrl = 'packages.php?';
             if (search) targetUrl += 'search=' + encodeURIComponent(search) + '&';
-            if (experience && experience !== 'All') targetUrl += 'tag=' + encodeURIComponent(experience) + '&';
-            
+
             window.location.href = targetUrl;
         }
 
@@ -525,5 +509,6 @@
         });
     </script>
 </body>
+<script src="assets/js/float-enquire.js"></script>
 <script src="assets/js/enhance.js"></script>
 </html>

@@ -47,14 +47,15 @@
             font-size: 1.2rem;
         }
     </style>
+    <link rel="stylesheet" href="assets/css/logo.css">
 </head>
 <body class="bg-white text-gray-800">
 
     <!-- Top Bar -->
     <div class="bg-purple-main text-white py-2 px-4 md:px-12 flex flex-col md:flex-row justify-between items-center text-sm">
         <div class="flex items-center space-x-6">
-            <span class="flex items-center cursor-pointer hover:underline"><i class="fas fa-location-dot mr-2"></i> 178 makr street, 8007 Australia</span>
-            <span class="hidden md:flex items-center cursor-pointer hover:underline"><i class="fas fa-envelope mr-2"></i> info@time2teleport.com</span>
+            <span class="flex items-center cursor-pointer hover:underline"><i class="fas fa-location-dot mr-2"></i>  Godrej Greens, Undri, Pune 411060</span>
+            <span class="hidden md:flex items-center cursor-pointer hover:underline"><i class="fas fa-envelope mr-2"></i> info@time2teleporttravel.com</span>
         </div>
         <div class="flex items-center space-x-4 mt-2 md:mt-0">
             <span>Follow Us:</span>
@@ -66,9 +67,7 @@
     <!-- Navigation -->
     <nav class="bg-white sticky top-0 z-50 py-4 px-4 md:px-12 flex justify-between items-center shadow-sm">
         <div class="flex items-center space-x-2 cursor-pointer group">
-            <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition-transform">
-                <i class="fas fa-location-dot fa-lg"></i>
-            </div>
+            <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
             <span class="text-2xl font-bold tracking-tight">Time2Teleport<br><span class="text-xs text-gray-500 font-normal">A Travel Agency</span></span>
         </div>
         
@@ -86,7 +85,7 @@
                 </div>
                 <div class="text-xs">
                     <p class="text-gray-500">Call Us:</p>
-                    <p class="font-bold group-hover:text-purple-main transition-colors">+123 5959 66</p>
+                    <p class="font-bold group-hover:text-purple-main transition-colors">+91 96859 30098</p>
                 </div>
             </div>
             <button class="lg:hidden text-2xl hover:text-purple-main transition">
@@ -131,7 +130,7 @@
                 <li>46+ days prior: Initial booking amount is forfeited (non-refundable).</li>
                 <li>31 to 45 days prior: 60% - 75% of the total tour cost.</li>
                 <li>20 to 30 days prior: 80% of the total tour cost.</li>
-                <li>Less than 15-20 days prior: 100% of the total tour cost.</li>
+                <li>Less than 20 days prior: 100% of the total tour cost.</li>
             </ul>
             </p>
 
@@ -159,18 +158,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16 relative z-10">
             <div>
                 <div class="flex items-center space-x-2 mb-6 group cursor-pointer">
-                    <div class="bg-purple-main p-2 rounded-lg text-white group-hover:rotate-12 transition">
-                        <i class="fas fa-location-dot fa-lg"></i>
-                    </div>
+                    <img src="assets/images/logo.png" alt="Time2Teleport logo" class="site-logo">
                     <span class="text-2xl font-bold tracking-tight">Time2Teleport</span>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-6">Time2Teleport makes exploring the world effortless, exciting, and tailored to your unique preferences.</p>
-                <div class="relative max-w-xs group">
-                    <input type="email" placeholder="Enter your mail" class="w-full bg-white/10 border border-white/20 rounded-full py-3 px-6 text-sm focus:outline-none group-hover:border-purple-main transition text-white">
+                <form action="https://formspree.io/f/xvzlwlgw" method="POST" class="relative max-w-xs group">
+                    <input type="email" name="email" required placeholder="Enter your mail" class="w-full bg-white/10 border border-white/20 rounded-full py-3 px-6 text-sm focus:outline-none group-hover:border-purple-main transition text-white">
                     <button class="absolute right-1 top-1 bg-purple-main p-2 px-4 rounded-full text-white hover:bg-white hover:text-purple-main transition">
                         <i class="fas fa-arrow-right"></i>
                     </button>
-                </div>
+                <input type="hidden" name="_subject" value="Newsletter signup">
+                </form>
                 <div class="flex space-x-4 mt-8">
                     <a href="#" class="bg-white/10 p-2 rounded-full transition-transform hover:scale-110 w-10 h-10 flex items-center justify-center"><i class="fab fa-facebook-f text-sm"></i></a>
                     <a href="#" class="bg-white/10 p-2 rounded-full transition-transform hover:scale-110 w-10 h-10 flex items-center justify-center"><i class="fab fa-instagram text-sm"></i></a>
@@ -190,11 +188,11 @@
                 <ul class="space-y-6 text-gray-400 text-sm">
                     <li class="flex items-start group cursor-default">
                         <i class="fas fa-location-dot text-purple-main mt-1 mr-4 group-hover:scale-125 transition"></i>
-                        <span class="group-hover:text-white transition">58 Street Commercial Road Fratton, Australia</span>
+                        <span class="group-hover:text-white transition"> Godrej Greens, Undri, Pune 411060</span>
                     </li>
                     <li class="flex items-center group cursor-default">
                         <i class="fas fa-phone text-purple-main mr-4 group-hover:scale-125 transition"></i>
-                        <span class="group-hover:text-white transition">+123 888 9999</span>
+                        <span class="group-hover:text-white transition">+91 96859 30098</span>
                     </li>
                     <li class="flex items-start group cursor-default">
                         <i class="far fa-clock text-purple-main mt-1 mr-4 group-hover:scale-125 transition"></i>
@@ -207,7 +205,7 @@
             </div>
         </div>
         <div class="border-t border-white/10 pt-10 text-center text-gray-500 text-sm">
-            <p>Copyright ©Time2Teleport | All Right Reserved</p>
+            <p>Copyright ©Time2Teleport | All Rights Reserved</p>
         </div>
     </footer>
 
@@ -216,5 +214,16 @@
         <i class="fas fa-chevron-up"></i>
     </button>
 
+    <div id="mobile-menu" class="hidden lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white shadow-2xl p-6 flex flex-col gap-4 font-medium">
+        <a href="index.php">Home</a>
+        <a href="about.php">About</a>
+        <a href="packages.php">Trip Packages</a>
+        <a href="contact.php">Contact</a>
+    </div>
+    <script>
+        const menu = document.getElementById('mobile-menu');
+        document.querySelector('nav .fa-bars').closest('button').addEventListener('click', () => menu.classList.toggle('hidden'));
+        document.querySelector('.fa-chevron-up').closest('button').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
 </body>
 </html>
