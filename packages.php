@@ -279,7 +279,6 @@
                     <button type="button" class="chip" :class="{ on: filterTag === tag }" :aria-pressed="filterTag === tag" @click="filterTag = tag"
                         x-text="({All:'🌍', Romantic:'🌹', Honeymoon:'💍', Family:'👨‍👩‍👧', Adventure:'🧗'}[tag] || '') + ' ' + tag"></button>
                 </template>
-                <button type="button" class="chip" :class="{ on: savedOnly }" :aria-pressed="savedOnly" @click="savedOnly = !savedOnly" x-text="`❤️ Saved (${saved.length})`"></button>
             </div>
             <p class="text-center text-gray-500 mb-6" aria-live="polite" x-text="`${filteredPackages.length} trips waiting for you`"></p>
 
@@ -288,7 +287,6 @@
                 <template x-for="pkg in filteredPackages" :key="pkg.id">
                     <a :href="pkg.link" class="group bg-white rounded-2xl overflow-hidden card-shadow card-lift hover:shadow-2xl transition">
                         <div class="relative overflow-hidden h-48">
-                            <button type="button" class="heart" :class="{ on: saved.includes(pkg.id) }" :aria-pressed="saved.includes(pkg.id)" aria-label="Save trip" @click.prevent.stop="toggleSave(pkg.id)">♥</button>
                             <img :src="pkg.image" :alt="pkg.title" class="w-full h-full object-cover group-hover:scale-110 transition">
                             <span class="absolute top-4 right-4 bg-purple-main text-white px-3 py-1 rounded-full text-xs font-semibold" x-text="pkg.tag"></span>
                         </div>
